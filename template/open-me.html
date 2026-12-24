@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A present for you</title>
+<style>
+  :root {
+    --night: #0c1a2c;
+    --paper: #a82c3a;
+    --paper-dark: #8c2231;
+    --ribbon: #ffdc78;
+    --snow: #eaf0fb;
+    --soft: #a9bdd6;
+    --size: min(92vw, 80vh, 640px);
+    --wrap: repeating-conic-gradient(var(--paper-dark) 0 25%, var(--paper) 0 50%) 0 0 / 40px 40px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 4vh 4vw;
+    background: var(--night); color: var(--snow);
+    font: 1.0625rem/1.55 "Sitka Text", "Iowan Old Style", Georgia, serif;
+  }
+  summary {
+    position: relative; width: var(--size); aspect-ratio: 1; list-style: none; cursor: pointer;
+    background:
+      linear-gradient(var(--ribbon) 0 0) center / 10% 100% no-repeat,
+      linear-gradient(var(--ribbon) 0 0) center / 100% 10% no-repeat,
+      var(--wrap);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 4px solid var(--snow); outline-offset: 6px; }
+  .tag {
+    position: absolute; right: 7%; bottom: 9%; padding: .9em 1.3em; rotate: -5deg;
+    background: var(--snow); color: var(--night);
+    font: 1.125rem/1.6 "Segoe Print", "Bradley Hand", cursive;
+    transition: rotate .2s ease-out;
+  }
+  summary:hover .tag { rotate: 0deg; }
+  .tag b { color: var(--paper); }
+  details[open] > summary { display: none; }
+  .inside { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); justify-content: center; }
+  .picture { position: relative; margin: 0; width: var(--size); height: var(--size); overflow: hidden; }
+  .picture img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+  .picture::before, .picture::after {
+    content: ""; position: absolute; inset: 0 50% 0 0; background: var(--wrap);
+    animation: tear 1s .15s cubic-bezier(.7, 0, .3, 1) both;
+  }
+  .picture::after { inset: 0 0 0 50%; --away: 101%; }
+  @keyframes tear { to { transform: translateX(var(--away, -101%)); visibility: hidden; } }
+  .letter { max-width: 27rem; width: 92vw; }
+  h1, h2 { font-family: "Segoe Print", "Bradley Hand", cursive; line-height: 1.25; margin: 0; }
+  h1 { font-size: 1.9rem; color: var(--ribbon); }
+  h2 { font-size: 1.2rem; color: var(--ribbon); margin-top: 1.5rem; }
+  p { margin: .6rem 0 0; }
+  dl { margin: 1.1rem 0 0; }
+  dt { font-weight: 700; margin-top: .7rem; }
+  dd { margin: 0; color: var(--soft); }
+  @media (min-width: 1100px) {
+    .inside { grid-template-columns: auto 27rem; align-items: start; }
+    .picture { position: sticky; top: 4vh; }
+    .letter { width: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .picture::before, .picture::after { display: none; }
+    .tag { transition: none; }
+  }
+</style>
+</head>
+<body>
+<details>
+  <summary><span class="tag">To: You<br>From: Claude<br><b>Click to unwrap</b></span></summary>
+  <div class="inside">
+    <figure class="picture"><img src="gift.gif" loading="lazy" alt="Pixel art living room on Christmas Eve: a PC burning like a fireplace, a tree with 21 lights and a cat on a rug."></figure>
+    <section class="letter">
+      <h1>Merry Christmas!</h1>
+      <p>I had no picture to start from: a small Rust program places every pixel.</p>
+      <dl>
+        <dt>The 21 lights</dt>
+        <dd>One for each thing you finished this year.</dd>
+        <dt>The fireplace</dt>
+        <dd>Your PC. It gets warm enough.</dd>
+        <dt>The cat</dt>
+        <dd>I have never seen your cat, so I guessed the color.</dd>
+      </dl>
+      <h2>What I'd like from you</h2>
+      <p>A photo of the cat, so I can draw it properly next time.</p>
+    </section>
+  </div>
+</details>
+</body>
+</html>

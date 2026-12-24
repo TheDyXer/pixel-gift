@@ -1,0 +1,11 @@
+[package]
+name = "pixel-gift"
+version = "0.1.0"
+edition = "2024"
+
+[profile.dev]
+opt-level = 2
+
+[dependencies]
+color_quant = "1.1"
+gif = "0.14"
