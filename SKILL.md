@@ -5,14 +5,14 @@ description: Use when the user asks for a gift, present, surprise, card or GIF f
 
 # Pixel gift
 
-A pixel gift is one looping 128x128 pixel-art GIF inside a page that the person unwraps with a click, plus a short letter that explains the picture. Every object in it is a true detail about them. That is the whole gift: a pretty scene with nothing of theirs in it is a stock picture.
+A pixel gift is one looping 128x128 pixel-art GIF inside a page that the person unwraps with a click, plus a short letter that explains the picture. Every object in it is a true detail about them. That is the whole gift: a pretty scene with nothing of theirs in it is a stock picture. Two people never get the same scene.
 
 ## Steps
 
 1. **Check the tools.** Run `cargo --version`. If Rust is missing, ask before you install it (https://rustup.rs). If you can see the user's usage limit and it is nearly full, work alone, without subagents.
 2. **Copy `template/`** from this skill's folder to a new folder the user will keep. Work only in the copy.
 3. **Collect 5 to 8 true details** (see below).
-4. **Turn them into objects** and edit `src/main.rs` in the copy: HEADLINE, TAG, the sprites, the lights, the guest in the window. Another occasion needs another room, so replace the tree and the snow too.
+4. **Design a scene for this person** in `src/main.rs` of the copy. Start with the place: somewhere that is theirs, such as their desk, kitchen, garden, workshop, football pitch or favorite game world. Then turn the details into objects, and write HEADLINE and TAG in their language with their name. The example room only shows how the kit works: its tree, PC, cat and sleigh stay only where they are true for this person and this occasion.
 5. **Draw and look.** `cargo run` writes `gift.gif` and `sheet.gif`. Open `sheet.gif` as a picture and look at it, fix what you can't recognize, and repeat. Finish with `cargo test`.
 6. **Write the letter** in `open-me.html`: name, one line for each object, what you guessed, and one small wish from you that costs nothing (a photo of the pet is a good one).
 7. **Check the page** in a browser, at desktop and phone width: click the present, and see that the picture and the letter appear.
@@ -60,6 +60,7 @@ Time is the frame number `t`: 140 frames, 12.5 a second. The first and last fram
 | A dark pet on a dark spot disappears | Lighten its coat, or move it onto the rug |
 | A sprite looks like a blob | Give it ears, eyes and a light muzzle; draw it at least 14 pixels wide |
 | Lights float next to the tree | `cargo test` tells you which one |
+| It looks like `example.gif` with another name | Go back to step 4 and change the place, not only the text |
 | Numbers in the letter don't match the picture | Count again in `main.rs` |
 
 The gift stays on their computer. Put it online only if they ask for that.

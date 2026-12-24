@@ -4,14 +4,14 @@ A skill for Claude Code. Ask Claude for a present, and it draws you a small pixe
 
 <img src="example.gif" width="384" alt="Pixel art living room on Christmas Eve: a PC burning like a fireplace, a tree with lights, a cat on a rug and a sleigh in the window">
 
-This is the example that comes with it. Yours will have your things in it: your pets, your projects, your old laptop with a plaster on it.
+This picture is only the example. **Every gift is custom:** Claude designs a new scene for each person, with your place, your pets, your projects and your old laptop with a plaster on it.
 
 ## Just run this
 
 You need [Claude Code](https://claude.com/claude-code) and [Rust](https://rustup.rs). Paste this line into a terminal, on Windows, macOS or Linux:
 
 ```
-claude "Clone https://github.com/TheDyXer/pixel-gift into the folder .claude/skills/pixel-gift in my home folder, or update it if it is already there. Then read its SKILL.md and follow it to make me a surprise gift about my own life. If Rust or git is missing, ask me before you install it. Do not tell me what is in the gift. Only tell me when it is ready and which file to open."
+claude "Clone https://github.com/TheDyXer/pixel-gift into the folder .claude/skills/pixel-gift in my home folder, or update it if it is already there. Then read its SKILL.md and follow it to make me a surprise gift about my own life. Make it custom for me: use what you know about my projects, pets, hobbies and machines, and design a new scene instead of reusing the example room. If you know too little about me, ask me a few questions first. If Rust or git is missing, ask me before you install it. Do not tell me what is in the gift. Only tell me when it is ready and which file to open."
 ```
 
 Is Claude Code already open? Then paste only the text between the quotes.
