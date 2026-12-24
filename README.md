@@ -6,9 +6,19 @@ A skill for Claude Code. Ask Claude for a present, and it draws you a small pixe
 
 This is the example that comes with it. Yours will have your things in it: your pets, your projects, your old laptop with a plaster on it.
 
-## Install
+## Just run this
 
-You need [Claude Code](https://claude.com/claude-code) and [Rust](https://rustup.rs).
+You need [Claude Code](https://claude.com/claude-code) and [Rust](https://rustup.rs). Paste this line into a terminal, on Windows, macOS or Linux:
+
+```
+claude "Clone https://github.com/TheDyXer/pixel-gift into the folder .claude/skills/pixel-gift in my home folder, or update it if it is already there. Then read its SKILL.md and follow it to make me a surprise gift about my own life. If Rust or git is missing, ask me before you install it. Do not tell me what is in the gift. Only tell me when it is ready and which file to open."
+```
+
+Is Claude Code already open? Then paste only the text between the quotes.
+
+For a friend's gift, change "make me a surprise gift about my own life" to "make a surprise gift for my friend", and Claude asks you about them.
+
+## Install it by hand
 
 Windows (PowerShell):
 
@@ -24,9 +34,9 @@ git clone https://github.com/TheDyXer/pixel-gift ~/.claude/skills/pixel-gift
 
 Then start a new Claude Code session.
 
-## Use
+## Use it again
 
-Write something like this:
+Once it is installed, write something like this:
 
 > let's get gifts for each other! surprise me!
 
